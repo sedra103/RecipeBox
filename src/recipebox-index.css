@@ -1,0 +1,169 @@
+/* =========================================================================
+   RecipeBox design tokens
+   Mirrors the variables, text styles and effect styles saved in the Figma
+   file "RecipeBox Design System". Variable names match the Figma code syntax.
+
+   The mix (Refero styles):
+   - Colors          -> Tedy   (pastel washes on white, one raspberry for action)
+   - Fonts           -> Recess (Sharp Grotesk, here DM Sans, plus a script wordmark)
+   - Shape + shadow  -> Eddie  (pill controls, big soft cards, lavender lift)
+   ========================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap');
+
+:root {
+  /* ---- Palette (primitives) ---- */
+  --palette-raspberry-500: #fd1774;   /* CTA fill + active controls ONLY */
+  --palette-blush-100: #ffe4ef;       /* derived tint of raspberry */
+  --palette-lavender-200: #e5d6ff;
+  --palette-mint-200: #e3f7d6;
+  --palette-butter-200: #fff1cd;
+  --palette-sky-200: #ddf5fb;
+  --palette-sand-200: #f4efe9;
+  --palette-neutral-0: #ffffff;
+  --palette-neutral-200: #e5e7eb;
+  --palette-neutral-500: #6b7280;
+  --palette-neutral-900: #030712;
+  --palette-shadow-lavender: #c6b9ed;
+
+  /* ---- Semantic color ---- */
+  --color-bg-canvas: var(--palette-neutral-0);
+  --color-bg-card: var(--palette-neutral-0);
+  --color-bg-wash-blush: var(--palette-blush-100);
+  --color-bg-wash-lavender: var(--palette-lavender-200);
+  --color-bg-wash-mint: var(--palette-mint-200);
+  --color-bg-wash-butter: var(--palette-butter-200);
+  --color-bg-wash-sky: var(--palette-sky-200);
+  --color-bg-wash-sand: var(--palette-sand-200);
+  --color-text-primary: var(--palette-neutral-900);
+  --color-text-secondary: var(--palette-neutral-500);
+  --color-text-inverse: var(--palette-neutral-0);
+  --color-border-default: var(--palette-neutral-200);
+  --color-action-primary: var(--palette-raspberry-500);
+  --color-action-on-primary: var(--palette-neutral-0);
+  --color-action-dark: var(--palette-neutral-900);
+  --color-action-on-dark: var(--palette-neutral-0);
+  --color-category-all: var(--palette-sky-200);
+  --color-category-breakfast: var(--palette-butter-200);
+  --color-category-lunch: var(--palette-mint-200);
+  --color-category-dinner: var(--palette-lavender-200);
+  --color-category-dessert: var(--palette-blush-100);
+
+  /* ---- Spacing (4px base) ---- */
+  --space-4: 4px;  --space-8: 8px;  --space-12: 12px; --space-16: 16px;
+  --space-20: 20px; --space-24: 24px; --space-32: 32px; --space-40: 40px;
+  --space-48: 48px; --space-64: 64px; --space-80: 80px;
+
+  /* ---- Radius ---- */
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;    /* photos */
+  --radius-xl: 32px;    /* cards */
+  --radius-2xl: 40px;   /* big panels */
+  --radius-full: 999px; /* buttons, chips, inputs */
+
+  /* ---- Elevation ---- */
+  --shadow-card-lavender: 5px 5px 20px 0 rgba(198, 185, 237, 0.3);
+  --shadow-cta-raspberry: 0 14px 35px -18px rgba(253, 23, 116, 0.6); /* primary button only */
+
+  /* ---- Fonts ---- */
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-script: 'Caveat', cursive; /* wordmark only */
+}
+
+/* ---- Base ---- */
+body {
+  margin: 0;
+  background: var(--color-bg-canvas);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* ---- Text styles (match Figma) ---- */
+.rb-display     { font: 700 60px/1.0  var(--font-sans); }
+.rb-title       { font: 700 40px/1.1  var(--font-sans); }
+.rb-heading     { font: 500 24px/1.25 var(--font-sans); }
+.rb-heading-sm  { font: 500 20px/1.33 var(--font-sans); }
+.rb-subheading  { font: 500 18px/1.4  var(--font-sans); }
+.rb-body        { font: 400 16px/1.5  var(--font-sans); }
+.rb-body-sm     { font: 400 15px/1.5  var(--font-sans); }
+.rb-caption     { font: 400 14px/1.38 var(--font-sans); color: var(--color-text-secondary); }
+.rb-label       { font: 500 16px/1.2  var(--font-sans); }
+.rb-label-sm    { font: 500 14px/1.2  var(--font-sans); }
+.rb-wordmark    { font: 700 36px/1    var(--font-script); }
+
+/* ---- Starter components ---- */
+.rb-card {
+  background: var(--color-bg-card);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card-lavender);
+  padding: 0 var(--space-8) var(--space-8);
+}
+.rb-card img { width: 100%; border-radius: var(--radius-lg); display: block; }
+
+.rb-btn {
+  font: 500 16px/1.2 var(--font-sans);
+  padding: 14px 24px;
+  border-radius: var(--radius-full);
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.rb-btn--primary { background: var(--color-action-primary); color: var(--color-action-on-primary); box-shadow: var(--shadow-cta-raspberry); }
+.rb-btn--ghost   { background: var(--color-bg-card); color: var(--color-text-primary); border-color: var(--color-border-default); }
+.rb-btn--dark    { background: var(--color-action-dark); color: var(--color-action-on-dark); }
+
+.rb-chip {
+  font: 500 14px/1.2 var(--font-sans);
+  padding: 12px 20px;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-card);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-default);
+  cursor: pointer;
+}
+.rb-chip[aria-pressed='true'] { background: var(--color-action-dark); color: var(--color-action-on-dark); border-color: transparent; }
+
+.rb-badge {
+  font: 500 14px/1.2 var(--font-sans);
+  padding: 8px 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid transparent;
+}
+
+.rb-badge--veg { background: var(--color-bg-wash-mint);; border-color: var(--color-category-mint); }
+.rb-badge--non-veg { background: var(--color-bg-wash-blush); border-color: var(--color-category-non-veg); }
+
+.rb-badge--breakfast { background: var(--color-category-breakfast); border-color: var(--color-category-breakfast); }
+.rb-badge--lunch     { background: var(--color-category-lunch);     border-color: var(--color-category-lunch); }
+.rb-badge--dinner    { background: var(--color-category-dinner);    border-color: var(--color-category-dinner); }
+.rb-badge--dessert   { background: var(--color-category-dessert);   border-color: var(--color-category-dessert); }
+
+.rb-input, .rb-select {
+  font: 400 16px/1.2 var(--font-sans);
+  padding: 14px 20px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border-default);
+  background: var(--color-bg-card);
+  color: var(--color-text-primary);
+}
+
+/* Favourite heart: raspberry only as the ACTIVE fill, glyph stays white */
+.rb-fav { width: 40px; height: 40px; border-radius: var(--radius-full); border: 0; background: var(--color-bg-card); box-shadow: var(--shadow-card-lavender); cursor: pointer; }
+.rb-fav[aria-pressed='true'] { background: var(--color-action-primary); color: var(--color-action-on-primary); }
+
+/* "Show favourites only" switch */
+.rb-switch { appearance: none; width: 48px; height: 28px; border-radius: var(--radius-full); background: var(--color-border-default); position: relative; cursor: pointer; transition: background .15s; }
+.rb-switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: var(--shadow-card-lavender); transition: transform .15s; }
+.rb-switch:checked { background: var(--color-action-primary); }
+.rb-switch:checked::after { transform: translateX(20px); }
+
+/* "Max cooking time" slider */
+.rb-slider { accent-color: var(--color-action-dark); width: 100%; }
+
+/* Planner */
+.rb-planner { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-12); }
+.rb-day { background: var(--color-bg-wash-lavender); border-radius: var(--radius-xl); padding: var(--space-16); min-height: 220px; }
+.rb-planned { background: var(--color-bg-card); border-radius: var(--radius-md); padding: var(--space-12); display: flex; justify-content: space-between; gap: var(--space-8); }
+.rb-shopping { background: var(--color-bg-wash-sand); border-radius: var(--radius-2xl); padding: var(--space-32); }
