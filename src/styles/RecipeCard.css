@@ -31,3 +31,14 @@
      flex-wrap: wrap;
 }
 
+.recipe-card__fav, .recipe-card__fav--active{
+    background-color: white;
+    color: black;
+    position: absolute;
+    top: 10px;     
+    right: 10px; 
+}
+
+.recipe-card__fav--active{
+    background-color: #FD1774;
+}
