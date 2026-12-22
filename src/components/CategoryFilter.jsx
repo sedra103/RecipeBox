@@ -2,7 +2,7 @@ import '../styles/CategoryFilter.css'
 
 const CATEGORIES = ['All', 'Breakfast', 'Lunch', 'Dinner', 'Dessert'];
 const MIN_TIME = 10;
-const MAX_TIME = 120;
+const MAX_TIME = 60;
 
 function CategoryFilter({
   selectedCategory,
@@ -47,6 +47,7 @@ function CategoryFilter({
             Show favourites only <span className="favourites-toggle__count">({favourites.length})</span>
           </span>
         </label>
+        
         <label className="time-filter">
           <span className="time-filter__label">Max {maxTime} min</span>
           <input

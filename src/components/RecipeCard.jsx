@@ -13,7 +13,11 @@ function RecipeCard({  id, name, category, time, image, ingredients, veg, isFavo
               <button
               type="button"
               className={`recipe-card__fav${isFavourite ? ' recipe-card__fav--active' : ''}`}
-              onClick={() => onToggleFavourite(id)}
+              onClick={(event) => {
+                event.preventDefault()
+                event.stopPropagation()
+                onToggleFavourite(id)
+              }}
               aria-label={isFavourite ? `Remove ${name} from favourites` : `Add ${name} to favourites`}
               aria-pressed={isFavourite}>
               <FontAwesomeIcon icon={isFavourite ? faHeartSolid : faHeartRegular}/>

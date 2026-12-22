@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import '../styles/LandingHero.css'
 import Header from './Header.jsx'
 
@@ -51,6 +53,30 @@ function Raspberry() {
 }
 
 function LandingHero({ onBrowseBreakfast }) {
+  const navigate = useNavigate()
+  const [isLoadingRandomRecipe, setIsLoadingRandomRecipe] = useState(false)
+  const [randomRecipeError, setRandomRecipeError] = useState('')
+
+  async function openRandomRecipe() {
+    setIsLoadingRandomRecipe(true)
+    setRandomRecipeError('')
+
+    try {
+      const response = await fetch('https://www.themealdb.com/api/json/v1/1/random.php')
+      if (!response.ok) throw new Error('Could not fetch a random recipe.')
+
+      const data = await response.json()
+      const mealId = data.meals?.[0]?.idMeal
+      if (!mealId) throw new Error('No random recipe was returned.')
+
+      navigate(`/meals/${mealId}`)
+    } catch {
+      setRandomRecipeError('Could not load a random recipe. Please try again.')
+    } finally {
+      setIsLoadingRandomRecipe(false)
+    }
+  }
+
   return (
     <section className="landing-hero" aria-labelledby="landing-hero-title">
       <Header />
@@ -81,14 +107,16 @@ function LandingHero({ onBrowseBreakfast }) {
                 <path d="M7 17 17 7M7 7h10v10" />
               </svg>
             </a>
-            <a
+            <button
+              type="button"
               className="landing-hero__button landing-hero__button--secondary"
-              href="#recipe-filters"
-              onClick={onBrowseBreakfast}
+              onClick={openRandomRecipe}
+              disabled={isLoadingRandomRecipe}
             >
-              Explore breakfast
-            </a>
+              {isLoadingRandomRecipe ? 'Finding a recipe...' : 'Surprise me!'}
+            </button>
           </div>
+          {randomRecipeError && <p className="landing-hero__error" role="alert">{randomRecipeError}</p>}
         </div>
       </div>
 
@@ -106,7 +134,7 @@ function LandingHero({ onBrowseBreakfast }) {
             <span>Breakfast</span>
             <span>10 min</span>
           </span>
-          <span className="landing-hero__note-title">Honey Matcha Oats</span>
+          <span className="landing-hero__note-title">creamy Southern grits</span>
           <span className="landing-hero__note-lines" aria-hidden="true" />
         </a>
         <div className="landing-hero__herb" aria-hidden="true">

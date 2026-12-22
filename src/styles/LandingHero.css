@@ -88,6 +88,18 @@
   transform: translateY(-2px);
 }
 
+.landing-hero__button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+  transform: none;
+}
+
+.landing-hero__error {
+  margin: 12px 0 0;
+  color: #b42318;
+  font-size: 14px;
+}
+
 .landing-hero__button:focus-visible,
 .landing-hero__recipe-note:focus-visible {
   outline: 3px solid rgb(253 23 116 / 55%);
